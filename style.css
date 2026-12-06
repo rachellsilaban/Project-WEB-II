@@ -1,0 +1,992 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap');
+
+/* =========================
+   1. VARIABEL WARNA
+========================= */
+
+:root {
+    --navy: #14243b;
+    --navy2: #1d3556;
+    --blue: #3977d5;
+    --blue2: #eaf2ff;
+    --ink: #1e293b;
+    --muted: #718096;
+    --line: #e8edf3;
+    --bg: #f5f7fb;
+    --white: #fff;
+    --green: #13865b;
+    --red: #c44747;
+    --amber: #b7791f;
+    --shadow: 0 8px 28px rgba(21, 42, 70, .055);
+}
+
+/* =========================
+   2. PENGATURAN DASAR
+========================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+}
+
+.app-shell {
+    min-height: 100vh;
+}
+
+/* =========================
+   3. SIDEBAR
+========================= */
+
+.sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 252px;
+    background: var(--navy);
+    color: #d6dfec;
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+    z-index: 5;
+}
+
+.brand {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 2px 10px 32px;
+    color: #fff;
+    text-decoration: none;
+}
+
+.brand-mark {
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    background: #2d66b5;
+    display: grid;
+    place-items: center;
+    color: white;
+}
+
+.brand-mark svg {
+    width: 22px;
+}
+
+.brand b {
+    font: 800 16px Manrope;
+    letter-spacing: 1.4px;
+    display: block;
+}
+
+.brand small {
+    display: block;
+    color: #91a3bc;
+    font-size: 11px;
+    margin-top: 2px;
+}
+
+.nav-label {
+    font-size: 10px;
+    letter-spacing: 1.4px;
+    color: #8294ad;
+    padding: 0 12px 12px;
+    font-weight: 700;
+}
+
+.sidebar nav {
+    display: grid;
+    gap: 5px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 12px 13px;
+    border-radius: 9px;
+    color: #b9c6d8;
+    text-decoration: none;
+    font-weight: 600;
+    transition: .18s;
+}
+
+.nav-link svg {
+    width: 18px;
+    height: 18px;
+}
+
+.nav-link:hover {
+    background: #203653;
+    color: white;
+}
+
+.nav-link.active {
+    background: #2d66b5;
+    color: #fff;
+    box-shadow: 0 6px 16px #0b1a2e55;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+.user-mini {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 8px;
+    border-top: 1px solid #ffffff19;
+    margin-bottom: 8px;
+}
+
+.user-mini b,
+.user-mini small {
+    display: block;
+}
+
+.user-mini b {
+    font-size: 12px;
+    color: white;
+}
+
+.user-mini small {
+    font-size: 11px;
+    color: #8fa1ba;
+    margin-top: 3px;
+}
+
+.avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #e8f0ff;
+    color: #2b5fa5;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+}
+
+.logout {
+    color: #a9b8ca;
+}
+
+/* =========================
+   4. BAGIAN UTAMA
+========================= */
+
+.main {
+    margin-left: 252px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* =========================
+   5. TOPBAR
+========================= */
+
+.topbar {
+    height: 94px;
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+    padding: 18px 34px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.eyebrow {
+    font-size: 10px;
+    letter-spacing: 1.3px;
+    color: #8a98aa;
+    font-weight: 800;
+}
+
+.topbar h1 {
+    font: 800 23px Manrope;
+    margin: 5px 0 0;
+    color: #1c2b40;
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.today {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #728096;
+    font-size: 12px;
+}
+
+.today svg {
+    width: 16px;
+}
+
+.top-avatar {
+    width: 36px;
+    height: 36px;
+}
+
+/* =========================
+   6. CONTENT DAN FOOTER
+========================= */
+
+.content {
+    padding: 28px 34px;
+    flex: 1;
+    max-width: 1600px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.footer {
+    padding: 18px 34px;
+    color: #99a3b2;
+    font-size: 11px;
+    border-top: 1px solid var(--line);
+    background: #fff;
+}
+
+.footer span {
+    padding: 0 6px;
+}
+
+/* =========================
+   7. ALERT
+========================= */
+
+.alert {
+    padding: 13px 16px;
+    border-radius: 9px;
+    margin-bottom: 18px;
+    font-weight: 600;
+}
+
+.alert.success {
+    background: #eaf8f1;
+    color: #17724e;
+    border: 1px solid #cceedd;
+}
+
+.alert.error {
+    background: #fff0f0;
+    color: #a33d3d;
+    border: 1px solid #f4d4d4;
+}
+
+/* =========================
+   8. JUDUL HALAMAN
+========================= */
+
+.page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+.page-heading h2 {
+    font: 800 19px Manrope;
+    margin: 0 0 5px;
+}
+
+.page-heading p,
+.muted {
+    color: var(--muted);
+    margin: 0;
+    line-height: 1.55;
+}
+
+/* =========================
+   9. KARTU STATISTIK
+========================= */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.stat-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    padding: 18px 19px;
+    box-shadow: var(--shadow);
+}
+
+.stat-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #78879a;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.stat-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+    background: #edf4ff;
+    color: #3977d5;
+}
+
+.stat-icon svg {
+    width: 19px;
+}
+
+.stat-value {
+    font: 800 24px Manrope;
+    margin-top: 15px;
+    letter-spacing: -.6px;
+}
+
+.stat-note {
+    font-size: 11px;
+    color: #98a3b2;
+    margin-top: 5px;
+}
+
+/* =========================
+   10. GRID DAN PANEL
+========================= */
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1.25fr .75fr;
+    gap: 18px;
+}
+
+.panel {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    box-shadow: var(--shadow);
+    margin-bottom: 18px;
+    overflow: hidden;
+}
+
+.panel-head {
+    padding: 19px 21px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.panel-head h3 {
+    font: 800 14px Manrope;
+    margin: 0;
+}
+
+.panel-head p {
+    font-size: 11px;
+    color: var(--muted);
+    margin: 5px 0 0;
+}
+
+.panel-body {
+    padding: 20px;
+}
+
+.panel-form {
+    padding: 20px;
+}
+
+/* =========================
+   11. FORM
+========================= */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px 18px;
+    padding: 20px;
+}
+
+.form-grid.compact {
+    padding: 0;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.field.full {
+    grid-column: 1 / -1;
+}
+
+.field label,
+.form-grid label {
+    font-size: 12px;
+    color: #4b5b70;
+    font-weight: 700;
+}
+
+.field input,
+.field select,
+.field textarea,
+.form-grid input,
+.form-grid select,
+.form-grid textarea,
+.search input,
+.search select {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #dce3ec;
+    border-radius: 8px;
+    background: #fff;
+    color: #26364a;
+    font: 500 13px 'DM Sans';
+    outline: none;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus,
+.form-grid input:focus,
+.form-grid select:focus {
+    border-color: #78a5e8;
+    box-shadow: 0 0 0 3px #eaf2ff;
+}
+
+.hint {
+    font-size: 11px;
+    color: #8b98a8;
+    line-height: 1.5;
+    font-weight: 400;
+}
+
+.form-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 9px;
+    align-items: center;
+    padding-top: 2px;
+}
+
+/* =========================
+   12. TOMBOL
+========================= */
+
+.btn {
+    border: 0;
+    border-radius: 8px;
+    padding: 10px 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    text-decoration: none;
+    font: 700 12px 'DM Sans';
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.btn svg {
+    width: 15px;
+    height: 15px;
+}
+
+.btn.primary {
+    background: #2867bb;
+    color: #fff;
+}
+
+.btn.primary:hover {
+    background: #1d559f;
+}
+
+.btn.secondary {
+    background: #eef2f7;
+    color: #46566b;
+}
+
+.btn.outline {
+    background: #fff;
+    border: 1px solid #dce3ec;
+    color: #43546b;
+}
+
+.btn.danger {
+    background: #fff0f0;
+    color: #b34343;
+}
+
+.btn.small {
+    padding: 7px 10px;
+    font-size: 11px;
+}
+
+/* =========================
+   13. TABEL
+========================= */
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+}
+
+th {
+    text-align: left;
+    background: #f8fafc;
+    color: #8390a1;
+    font-size: 10px;
+    letter-spacing: .7px;
+    text-transform: uppercase;
+    padding: 12px 16px;
+    font-weight: 800;
+}
+
+td {
+    padding: 13px 16px;
+    border-top: 1px solid #eef1f5;
+    font-size: 12px;
+    color: #425167;
+}
+
+td strong {
+    color: #26364a;
+}
+
+.subtext {
+    display: block;
+    color: #9aa5b3;
+    font-size: 10px;
+    margin-top: 4px;
+}
+
+.actions {
+    display: flex;
+    gap: 6px;
+}
+
+.empty {
+    text-align: center;
+    padding: 30px;
+    color: #98a3b2;
+}
+
+/* =========================
+   14. STATUS DAN LABEL
+========================= */
+
+.pill {
+    display: inline-flex;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 800;
+    background: #edf3fc;
+    color: #3c69a6;
+}
+
+.status {
+    display: inline-flex;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.status.paid {
+    background: #e7f7ef;
+    color: #21825a;
+}
+
+.status.unpaid {
+    background: #fff4df;
+    color: #a56a12;
+}
+
+.status.neutral {
+    background: #edf1f6;
+    color: #68778b;
+}
+
+/* =========================
+   15. PENCARIAN DAN FORM LAINNYA
+========================= */
+
+.search {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.search input {
+    min-width: 190px;
+}
+
+.two-col-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+/* =========================
+   16. RINGKASAN
+========================= */
+
+.summary-list {
+    display: grid;
+    gap: 12px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 12px;
+}
+
+.summary-row span {
+    color: #77869a;
+}
+
+.summary-row b {
+    color: #26364a;
+}
+
+.summary-total {
+    border-top: 1px solid var(--line);
+    padding-top: 13px;
+    margin-top: 3px;
+    font-size: 14px;
+}
+
+.summary-total b {
+    font: 800 19px Manrope;
+    color: #1c5eaa;
+}
+
+.callout {
+    padding: 13px 15px;
+    background: #f0f6ff;
+    border: 1px solid #dceaff;
+    border-radius: 9px;
+    color: #45678f;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* =========================
+   17. METRIK DAN GRAFIK
+========================= */
+
+.metric-list {
+    display: grid;
+    gap: 10px;
+}
+
+.metric {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+}
+
+.metric span {
+    color: #738197;
+}
+
+.metric b {
+    font-size: 13px;
+}
+
+.bar-track {
+    height: 7px;
+    background: #edf1f6;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 7px;
+}
+
+.bar-fill {
+    height: 100%;
+    background: #4e8be0;
+    border-radius: 10px;
+}
+
+/* =========================
+   18. TOOLBAR DAN FILTER BULAN
+========================= */
+
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.toolbar .muted {
+    font-size: 12px;
+}
+
+.month-form {
+    display: flex;
+    gap: 8px;
+    align-items: end;
+}
+
+.month-form .field {
+    min-width: 130px;
+}
+
+/* =========================
+   19. SLIP GAJI
+========================= */
+
+.slip {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 32px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+}
+
+.slip-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    border-bottom: 2px solid #26364a;
+    padding-bottom: 18px;
+    margin-bottom: 20px;
+}
+
+.slip-head h2 {
+    font: 800 20px Manrope;
+    margin: 0 0 5px;
+}
+
+.slip-meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 25px;
+    margin-bottom: 22px;
+    font-size: 12px;
+}
+
+.slip-meta span {
+    color: #8793a3;
+}
+
+.slip table {
+    margin-bottom: 20px;
+}
+
+.slip-total {
+    margin-left: auto;
+    width: min(100%, 330px);
+    background: #f3f7fc;
+    padding: 16px;
+    border-radius: 9px;
+}
+
+.slip-total div {
+    display: flex;
+    justify-content: space-between;
+    margin: 8px 0;
+    font-size: 12px;
+}
+
+.slip-total .net {
+    font-size: 16px;
+    font-weight: 800;
+    border-top: 1px solid #dce4ef;
+    padding-top: 12px;
+    color: #1c5eaa;
+}
+
+/* =========================
+   20. RESPONSIVE TABLET
+========================= */
+
+@media (max-width: 1100px) {
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .grid-2 {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================
+   21. RESPONSIVE MOBILE
+========================= */
+
+@media (max-width: 760px) {
+    .sidebar {
+        width: 70px;
+        padding: 18px 9px;
+    }
+
+    .brand {
+        padding: 0 5px 25px;
+    }
+
+    .brand > span:last-child,
+    .nav-label,
+    .nav-link span,
+    .user-mini > span:last-child {
+        display: none;
+    }
+
+    .brand-mark {
+        width: 48px;
+        height: 48px;
+    }
+
+    .nav-link {
+        justify-content: center;
+        padding: 13px 8px;
+    }
+
+    .nav-link svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .user-mini {
+        justify-content: center;
+        padding: 12px 0;
+    }
+
+    .main {
+        margin-left: 70px;
+    }
+
+    .topbar {
+        padding: 15px 18px;
+        height: 82px;
+    }
+
+    .topbar h1 {
+        font-size: 18px;
+    }
+
+    .today {
+        display: none;
+    }
+
+    .content {
+        padding: 20px 15px;
+    }
+
+    .cards {
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 14px;
+    }
+
+    .stat-value {
+        font-size: 19px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        padding: 16px;
+    }
+
+    .field.full {
+        grid-column: auto;
+    }
+
+    .panel-head {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .search {
+        width: 100%;
+    }
+
+    .search input {
+        min-width: 0;
+        flex: 1;
+    }
+
+    .toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .slip {
+        padding: 17px;
+    }
+
+    .slip-meta {
+        grid-template-columns: 1fr;
+    }
+
+    .page-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+/* =========================
+   22. MODE CETAK
+========================= */
+
+@media print {
+    body {
+        background: #fff;
+    }
+
+    .sidebar,
+    .topbar,
+    .footer,
+    .no-print {
+        display: none !important;
+    }
+
+    .main {
+        margin: 0;
+    }
+
+    .content {
+        padding: 0;
+        max-width: none;
+    }
+
+    .slip {
+        border: 0;
+        box-shadow: none;
+        padding: 0;
+        max-width: none;
+    }
+
+    .app-shell {
+        display: block;
+    }
+}
